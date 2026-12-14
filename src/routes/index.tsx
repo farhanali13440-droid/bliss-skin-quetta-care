@@ -1,6 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import logo from "@/assets/bliss-logo.jpg.asset.json";
+import heroImg from "@/assets/bliss-skin-clinic-quetta-hero.jpg.asset.json";
+import skinImg from "@/assets/dermatologist-quetta-bliss-skin-clinic.jpg.asset.json";
+import aestheticImg from "@/assets/hydrafacial-treatment-quetta-bliss-skin-clinic.jpg.asset.json";
+import laserImg from "@/assets/laser-hair-removal-quetta-bliss-skin-clinic.jpg.asset.json";
+import whyImg from "@/assets/clinic-reception-welcome-bliss-skin-clinic-quetta.jpg.asset.json";
+import interiorImg from "@/assets/bliss-skin-clinic-interior-quetta.jpg.asset.json";
+import onlineImg from "@/assets/online-dermatology-consultation-bliss-skin-clinic.jpg.asset.json";
+import exteriorImg from "@/assets/bliss-skin-clinic-exterior-quetta.jpg.asset.json";
+import ctaImg from "@/assets/bliss-skin-clinic-quetta-cta-background.jpg.asset.json";
+
+const serviceImages = [
+  { src: skinImg.url, alt: "Dermatologist examining a female patient's skin at Bliss Skin Clinic Quetta" },
+  { src: aestheticImg.url, alt: "Female patient receiving a Hydrafacial treatment at Bliss Skin Clinic Quetta" },
+  { src: laserImg.url, alt: "Male patient receiving laser hair removal treatment at Bliss Skin Clinic Quetta" },
+];
 import {
   ADDRESS, CLINIC_NAME, LANGUAGES, PHONE_DISPLAY, TEL, TIMINGS, WA, waText,
   MAPS_URL, concernChips, concernMessage, conditions, faqs, myths, reasons, services, steps,
@@ -132,8 +147,8 @@ function Index() {
             <p className="mt-3 text-sm italic text-muted-foreground">Male aur female dono patients ke liye · Abhi call ya WhatsApp karein.</p>
             <p className="mt-4 text-sm font-medium text-gold">Male and female patients both welcome · Discounted first consultation · Online consultation coming soon</p>
           </div>
-          <div className="mx-auto w-full max-w-sm rounded-[2rem] border border-gold-soft bg-background p-8 shadow-sm">
-            <img src={logo.url} alt={CLINIC_NAME} fetchPriority="high" className="w-full mix-blend-multiply" />
+          <div className="mx-auto w-full max-w-xl overflow-hidden rounded-[2rem] border border-gold-soft shadow-sm">
+            <img src={heroImg.url} alt="Female and male patients in the premium reception of The Bliss Skin Clinic in Quetta" fetchPriority="high" width={1119} height={630} className="aspect-[4/3] h-full w-full object-cover" />
           </div>
         </div>
       </section>
@@ -174,12 +189,15 @@ function Index() {
       <Section id="services" eyebrow="Our Services" title="Complete care for skin, hair & beauty" intro="Every treatment is planned after proper consultation and examination. Male and female patients both welcome." ivory>
         <div className="grid gap-6 md:grid-cols-3">
           {services.map((s, i) => (
-            <div key={s.title} className="rounded-3xl border border-border bg-card p-8">
+            <div key={s.title} className="overflow-hidden rounded-3xl border border-border bg-card">
+              {serviceImages[i] && <img src={serviceImages[i].src} alt={serviceImages[i].alt} loading="lazy" width={1119} height={630} className="aspect-[16/10] w-full object-cover" />}
+              <div className="p-8">
               <p className="font-serif text-4xl text-gold">0{i + 1}</p>
               <h3 className="mt-2 text-2xl font-semibold">{s.title}</h3>
               <ul className="mt-5 space-y-2.5 text-[15px]">
                 {s.items.map((it) => <li key={it} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />{it}</li>)}
               </ul>
+              </div>
             </div>
           ))}
         </div>
@@ -188,6 +206,7 @@ function Index() {
 
       {/* 7. Why */}
       <Section eyebrow="Why Bliss" title="Why patients in Quetta choose Bliss">
+        <img src={whyImg.url} alt="Male and female patients being welcomed at the Bliss Skin Clinic reception in Quetta" loading="lazy" width={1119} height={630} className="mb-10 aspect-[16/9] w-full rounded-3xl object-cover sm:aspect-[21/9]" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r) => (
             <div key={r.title} className="rounded-3xl border-t-2 border-gold bg-ivory p-7">
@@ -201,9 +220,8 @@ function Index() {
       {/* 8. Clinic */}
       <Section eyebrow="The Clinic" title="Know the clinic before you come" intro="A calm, clean clinic in A-One City, Brewery Road. No surprises when you arrive." ivory>
         <div className="grid items-stretch gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <div className="grid place-items-center rounded-3xl border border-gold-soft bg-background p-10">
-            <img src={logo.url} alt={`${CLINIC_NAME} logo`} loading="lazy" className="w-full max-w-xs mix-blend-multiply" />
-            <p className="mt-4 text-center font-serif text-2xl font-semibold">{CLINIC_NAME}</p>
+          <div className="overflow-hidden rounded-3xl border border-gold-soft bg-background">
+            <img src={interiorImg.url} alt="Gold and white reception and treatment area inside Bliss Skin Clinic Quetta" loading="lazy" width={1119} height={630} className="aspect-[16/10] h-full w-full object-cover" />
           </div>
           <div className="flex flex-col justify-center rounded-3xl bg-foreground p-8 text-background sm:p-10">
             <p className="text-xs uppercase tracking-widest text-gold-soft">Address</p>
@@ -277,7 +295,9 @@ function Index() {
 
       {/* 12. Online */}
       <section id="online" className="px-5 pb-20 sm:pb-28">
-        <div className="mx-auto max-w-4xl rounded-[2rem] bg-gold-gradient p-10 text-center text-primary-foreground sm:p-16">
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-[2rem] bg-gold-gradient text-center text-primary-foreground">
+          <img src={onlineImg.url} alt="Female patient having an online dermatology consultation from home" loading="lazy" width={1119} height={630} className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" />
+          <div className="p-10 sm:p-16">
           <p className="text-xs uppercase tracking-[0.3em] opacity-90">Coming soon</p>
           <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Online Consultation</h2>
           <p className="mx-auto mt-5 max-w-xl opacity-95">For patients who live outside Quetta or cannot visit the clinic. Message us on WhatsApp to ask about it.</p>
@@ -286,6 +306,7 @@ function Index() {
             <WaIcon />Ask on WhatsApp
           </a>
           <p className="mt-3 text-sm italic opacity-90">Online mashwaray ke liye WhatsApp karein.</p>
+          </div>
         </div>
       </section>
 
@@ -317,6 +338,7 @@ function Index() {
 
       {/* 15. Contact */}
       <Section id="contact" eyebrow="Visit Us" title="Coming to see us" ivory>
+        <img src={exteriorImg.url} alt="Gold and white exterior of The Bliss Skin Clinic in Quetta" loading="lazy" width={1119} height={630} className="mb-6 aspect-[16/9] w-full rounded-3xl object-cover sm:aspect-[21/9]" />
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-3xl border border-border bg-card p-8">
             <p className="text-xs uppercase tracking-widest text-gold">Clinic timings</p>
@@ -333,7 +355,9 @@ function Index() {
       </Section>
 
       {/* 16. Final CTA */}
-      <section className="bg-foreground px-5 py-20 text-center text-background sm:py-24">
+      <section className="relative isolate overflow-hidden bg-foreground px-5 py-20 text-center text-background sm:py-24">
+        <img src={ctaImg.url} alt="The Bliss Skin Clinic logo over a soft gold clinic background" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-foreground/75" aria-hidden="true" />
         <h2 className="mx-auto max-w-3xl text-4xl font-semibold sm:text-5xl">That skin problem is not going to fix itself</h2>
         <p className="mx-auto mt-5 max-w-xl opacity-80">Speak to Dr. Mehnaaz's clinic today and get an honest opinion on what can be done.</p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
