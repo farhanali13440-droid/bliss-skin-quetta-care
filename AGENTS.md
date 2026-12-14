@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Single landing page in src/routes/index.tsx with section anchors; content data lives in src/lib/clinic.ts. Why: one-page clinic site, all CTAs go to phone/WhatsApp.

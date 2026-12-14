@@ -154,3 +154,31 @@
     color: var(--color-foreground);
   }
 }
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ivory: var(--ivory);
+}
+:root {
+  --background: oklch(0.995 0.003 85);
+  --ivory: oklch(0.97 0.014 85);
+  --foreground: oklch(0.3 0.008 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.3 0.008 60);
+  --primary: oklch(0.62 0.12 75);
+  --primary-foreground: oklch(1 0 0);
+  --gold: oklch(0.62 0.12 75);
+  --gold-soft: oklch(0.9 0.05 85);
+  --muted: oklch(0.96 0.012 85);
+  --muted-foreground: oklch(0.5 0.01 60);
+  --border: oklch(0.9 0.025 85);
+  --ring: oklch(0.62 0.12 75);
+  --gradient-gold: linear-gradient(135deg, oklch(0.7 0.13 82), oklch(0.55 0.11 68));
+}
+body { font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-serif); }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@utility bg-gold-gradient { background-image: var(--gradient-gold); }
