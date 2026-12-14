@@ -79,9 +79,12 @@ function Index() {
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2">
-          <a href="#top" className="flex min-w-0 items-center gap-2">
+          <a href="#top" className="flex shrink-0 items-center gap-2">
             <img src={logo.url} alt={`${CLINIC_NAME} logo`} className="h-12 w-12 shrink-0 object-contain mix-blend-multiply" />
-            <span className="hidden truncate font-serif text-lg font-semibold sm:block">The Bliss Skin Clinic <span className="text-gold">and Aesthetic</span></span>
+            <span className="hidden font-serif text-base font-semibold leading-[1.15] sm:block">
+              The Bliss Skin Clinic
+              <span className="block text-gold">and Aesthetic</span>
+            </span>
           </a>
           <nav className="hidden items-center gap-6 text-sm lg:flex" aria-label="Main">
             {nav.map(([l, h]) => <a key={h} href={h} className="hover:text-gold">{l}</a>)}
