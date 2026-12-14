@@ -206,7 +206,9 @@ function Index() {
 
       {/* 7. Why */}
       <Section eyebrow="Why Bliss" title="Why patients in Quetta choose Bliss">
-        <img src={whyImg.url} alt="Male and female patients being welcomed at the Bliss Skin Clinic reception in Quetta" loading="lazy" width={1119} height={630} className="mb-10 h-auto w-full rounded-3xl bg-ivory object-contain object-center" />
+        <div className="mb-10 aspect-[1119/630] w-full overflow-hidden rounded-3xl bg-ivory">
+          <img src={whyImg.url} alt="Male and female patients being welcomed at the Bliss Skin Clinic reception in Quetta" loading="lazy" width={1119} height={630} className="block h-auto w-full object-contain object-center" />
+        </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r) => (
             <div key={r.title} className="rounded-3xl border-t-2 border-gold bg-ivory p-7">
@@ -355,8 +357,10 @@ function Index() {
       </Section>
 
       {/* 16. Final CTA */}
-      <section className="relative isolate overflow-hidden bg-foreground px-5 py-20 text-center text-background sm:py-24">
-        <img src={ctaImg.url} alt="The Bliss Skin Clinic logo over a soft gold clinic background" loading="lazy" width={1119} height={630} className="absolute inset-0 -z-20 h-full w-full bg-ivory object-contain object-center" />
+      <section className="relative isolate overflow-hidden bg-ivory px-5 py-20 text-center text-background sm:py-24">
+        <div className="absolute inset-0 -z-20 flex items-center justify-center px-5 py-8">
+          <img src={ctaImg.url} alt="The Bliss Skin Clinic logo over a soft gold clinic background" loading="lazy" width={1120} height={630} className="h-full max-h-full w-full max-w-2xl object-contain object-center" />
+        </div>
         <div className="absolute inset-0 -z-10 bg-foreground/75" aria-hidden="true" />
         <h2 className="mx-auto max-w-3xl text-4xl font-semibold sm:text-5xl">That skin problem is not going to fix itself</h2>
         <p className="mx-auto mt-5 max-w-xl opacity-80">Speak to Dr. Mehnaaz's clinic today and get an honest opinion on what can be done.</p>
