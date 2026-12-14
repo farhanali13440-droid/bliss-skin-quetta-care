@@ -10,7 +10,7 @@ export const waText = (msg: string) => `${WA}?text=${encodeURIComponent(msg)}`;
 export const services = [
   { title: "Skin Diseases", items: ["Allergy", "Acne and acne scars", "Melasma", "Hair fall", "Aging", "Nail problems", "Whole-body itching"] },
   { title: "Aesthetics", items: ["Botox", "Fillers", "Boosters", "Exosomes", "PRP", "Anti-aging", "Skin tightening", "BB glow", "Hydrafacial", "Whitening injections", "Peels"] },
-  { title: "Lasers & Surgical", items: ["Laser hair removal", "Freckles laser", "Skin tightening lasers", "Skin rejuvenation", "Ingrown nail removal", "Mole removal", "Abscess, cyst and growth surgery", "Scar revision and subcision", "Skin cancer surgery"] },
+  { title: "Lasers & Surgical", items: ["Laser hair removal", "Freckles laser", "Skin rejuvenation", "Ingrown nail removal", "Mole removal", "Abscess, cyst and growth surgery", "Scar revision and subcision", "Skin cancer surgery"] },
 ];
 
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
