@@ -115,6 +115,10 @@ function Index() {
             <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground lg:mx-0">
               By a qualified dermatologist, FCPS (Derm), with 10 years of experience in dermatology. Honest advice, authentic products and care that focuses on real results.
             </p>
+            <div className="mx-auto mt-4 max-w-xl lg:mx-0">
+              <p className="text-sm font-medium text-gold">For Men &amp; Women · Male and female patients both welcome</p>
+              <p className="mt-1 text-sm italic text-muted-foreground">Male aur female dono patients ke liye.</p>
+            </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
               <WaButton>Book on WhatsApp</WaButton>
               <CallButton />
@@ -136,7 +140,7 @@ function Index() {
       </section>
 
       {/* Services */}
-      <Section id="services" eyebrow="Our Services" title="Complete care for skin, hair & beauty" intro="Every treatment is planned after proper consultation and examination." ivory>
+      <Section id="services" eyebrow="Our Services" title="Complete care for skin, hair & beauty" intro="Every treatment is planned after proper consultation and examination. Male and female patients both welcome." ivory>
         <div className="grid gap-6 md:grid-cols-3">
           {services.map((s, i) => (
             <div key={s.title} className="rounded-3xl border border-border bg-card p-8">
