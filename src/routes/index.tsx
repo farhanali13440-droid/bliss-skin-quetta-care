@@ -10,6 +10,19 @@ import interiorImg from "@/assets/bliss-skin-clinic-interior-quetta.jpg.asset.js
 import onlineImg from "@/assets/online-dermatology-consultation-bliss-skin-clinic.jpg.asset.json";
 import exteriorImg from "@/assets/bliss-skin-clinic-exterior-quetta.jpg.asset.json";
 import ctaImg from "@/assets/bliss-skin-clinic-quetta-cta-background.jpg.asset.json";
+import psoriasisImg from "@/assets/psoriasis-treatment-quetta-bliss-skin-clinic.jpg.asset.json";
+import severeAcneImg from "@/assets/severe-acne-treatment-quetta-bliss-skin-clinic.jpg.asset.json";
+import acneScarImg from "@/assets/acne-scar-treatment-quetta-bliss-skin-clinic.jpg.asset.json";
+import hirsutismImg from "@/assets/hirsutism-laser-treatment-quetta-bliss-skin-clinic.jpg.asset.json";
+import melasmaImg from "@/assets/melasma-treatment-quetta-bliss-skin-clinic.jpg.asset.json";
+
+const conditionImages: Record<string, { src: string; alt: string }> = {
+  "Psoriasis": { src: psoriasisImg.url, alt: "Dermatologist examining a male patient's forearm with psoriasis at Bliss Skin Clinic Quetta" },
+  "Severe acne": { src: severeAcneImg.url, alt: "Female patient with acne consulting a dermatologist at Bliss Skin Clinic Quetta" },
+  "Acne scars": { src: acneScarImg.url, alt: "Male patient receiving acne scar treatment at Bliss Skin Clinic Quetta" },
+  "Hirsutism": { src: hirsutismImg.url, alt: "Female patient receiving laser treatment for unwanted facial hair at Bliss Skin Clinic Quetta" },
+  "Melasma": { src: melasmaImg.url, alt: "Female patient with melasma discussing sun care with a dermatologist at Bliss Skin Clinic Quetta" },
+};
 
 const serviceImages = [
   { src: skinImg.url, alt: "Dermatologist examining a female patient's skin at Bliss Skin Clinic Quetta" },
@@ -271,14 +284,19 @@ function Index() {
       {/* 10. Conditions */}
       <Section eyebrow="Experience" title="Conditions Dr. Mehnaaz regularly treats" intro="Results vary from patient to patient." ivory>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {conditions.map((c) => (
-            <div key={c.title} className="rounded-3xl border border-border bg-card p-6">
-              <h3 className="text-2xl font-semibold">{c.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{c.line}</p>
-            </div>
-          ))}
+          {conditions.map((c) => {
+            const image = conditionImages[c.title];
+            return (
+              <div key={c.title} className="overflow-hidden rounded-3xl border border-border bg-card">
+                {image && <img src={image.src} alt={image.alt} loading="lazy" width={1200} height={630} className="block aspect-[1200/630] h-auto w-full bg-ivory object-contain object-center" />}
+                <div className="p-6">
+                  <h3 className="text-2xl font-semibold">{c.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{c.line}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
-        <p className="mt-8 text-center text-sm italic text-muted-foreground">Before/after photos will be added here only with patient consent.</p>
       </Section>
 
       {/* 11. Steps */}
