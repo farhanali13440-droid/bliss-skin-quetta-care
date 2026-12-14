@@ -81,12 +81,12 @@ function Index() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2">
           <a href="#top" className="flex shrink-0 items-center gap-2">
             <img src={logo.url} alt={`${CLINIC_NAME} logo`} className="h-12 w-12 shrink-0 object-contain mix-blend-multiply" />
-            <span className="hidden font-serif text-base font-semibold leading-[1.15] sm:block">
-              The Bliss Skin Clinic
+            <span className="hidden shrink-0 overflow-visible whitespace-nowrap font-serif text-base font-semibold leading-[1.15] text-clip sm:block">
+              <span className="block">The Bliss Skin Clinic</span>
               <span className="block text-gold">and Aesthetic</span>
             </span>
           </a>
-          <nav className="hidden items-center gap-6 text-sm lg:flex" aria-label="Main">
+          <nav className="hidden shrink-0 items-center gap-3 whitespace-nowrap text-xs lg:flex xl:gap-6 xl:text-sm" aria-label="Main">
             {nav.map(([l, h]) => <a key={h} href={h} className="hover:text-gold">{l}</a>)}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
