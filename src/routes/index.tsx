@@ -148,7 +148,7 @@ function Index() {
             <p className="mt-4 text-sm font-medium text-gold">Male and female patients both welcome · Discounted first consultation · Online consultation coming soon</p>
           </div>
           <div className="mx-auto w-full max-w-xl overflow-hidden rounded-[2rem] border border-gold-soft shadow-sm">
-            <img src={heroImg.url} alt="Female and male patients in the premium reception of The Bliss Skin Clinic in Quetta" fetchPriority="high" width={1119} height={630} className="aspect-[4/3] h-full w-full object-cover" />
+            <img src={heroImg.url} alt="Female and male patients in the premium reception of The Bliss Skin Clinic in Quetta" fetchPriority="high" width={1119} height={630} className="h-auto w-full bg-ivory object-contain object-center" />
           </div>
         </div>
       </section>
@@ -190,7 +190,7 @@ function Index() {
         <div className="grid gap-6 md:grid-cols-3">
           {services.map((s, i) => (
             <div key={s.title} className="overflow-hidden rounded-3xl border border-border bg-card">
-              {serviceImages[i] && <img src={serviceImages[i].src} alt={serviceImages[i].alt} loading="lazy" width={1119} height={630} className="aspect-[16/10] w-full object-cover" />}
+              {serviceImages[i] && <img src={serviceImages[i].src} alt={serviceImages[i].alt} loading="lazy" width={1119} height={630} className="h-auto w-full bg-ivory object-contain object-center" />}
               <div className="p-8">
               <p className="font-serif text-4xl text-gold">0{i + 1}</p>
               <h3 className="mt-2 text-2xl font-semibold">{s.title}</h3>
@@ -206,7 +206,7 @@ function Index() {
 
       {/* 7. Why */}
       <Section eyebrow="Why Bliss" title="Why patients in Quetta choose Bliss">
-        <img src={whyImg.url} alt="Male and female patients being welcomed at the Bliss Skin Clinic reception in Quetta" loading="lazy" width={1119} height={630} className="mb-10 aspect-[16/9] w-full rounded-3xl object-cover sm:aspect-[21/9]" />
+        <img src={whyImg.url} alt="Male and female patients being welcomed at the Bliss Skin Clinic reception in Quetta" loading="lazy" width={1119} height={630} className="mb-10 h-auto w-full rounded-3xl bg-ivory object-contain object-center" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r) => (
             <div key={r.title} className="rounded-3xl border-t-2 border-gold bg-ivory p-7">
@@ -220,8 +220,8 @@ function Index() {
       {/* 8. Clinic */}
       <Section eyebrow="The Clinic" title="Know the clinic before you come" intro="A calm, clean clinic in A-One City, Brewery Road. No surprises when you arrive." ivory>
         <div className="grid items-stretch gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <div className="overflow-hidden rounded-3xl border border-gold-soft bg-background">
-            <img src={interiorImg.url} alt="Gold and white reception and treatment area inside Bliss Skin Clinic Quetta" loading="lazy" width={1119} height={630} className="aspect-[16/10] h-full w-full object-cover" />
+          <div className="self-center overflow-hidden rounded-3xl border border-gold-soft bg-ivory">
+            <img src={interiorImg.url} alt="Gold and white reception and treatment area inside Bliss Skin Clinic Quetta" loading="lazy" width={1119} height={630} className="h-auto w-full bg-ivory object-contain object-center" />
           </div>
           <div className="flex flex-col justify-center rounded-3xl bg-foreground p-8 text-background sm:p-10">
             <p className="text-xs uppercase tracking-widest text-gold-soft">Address</p>
@@ -296,7 +296,7 @@ function Index() {
       {/* 12. Online */}
       <section id="online" className="px-5 pb-20 sm:pb-28">
         <div className="mx-auto max-w-4xl overflow-hidden rounded-[2rem] bg-gold-gradient text-center text-primary-foreground">
-          <img src={onlineImg.url} alt="Female patient having an online dermatology consultation from home" loading="lazy" width={1119} height={630} className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" />
+          <img src={onlineImg.url} alt="Female patient having an online dermatology consultation from home" loading="lazy" width={1119} height={630} className="h-auto w-full bg-ivory object-contain object-center" />
           <div className="p-10 sm:p-16">
           <p className="text-xs uppercase tracking-[0.3em] opacity-90">Coming soon</p>
           <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Online Consultation</h2>
@@ -338,7 +338,7 @@ function Index() {
 
       {/* 15. Contact */}
       <Section id="contact" eyebrow="Visit Us" title="Coming to see us" ivory>
-        <img src={exteriorImg.url} alt="Gold and white exterior of The Bliss Skin Clinic in Quetta" loading="lazy" width={1119} height={630} className="mb-6 aspect-[16/9] w-full rounded-3xl object-cover sm:aspect-[21/9]" />
+        <img src={exteriorImg.url} alt="Gold and white exterior of The Bliss Skin Clinic in Quetta" loading="lazy" width={1119} height={630} className="mb-6 h-auto w-full rounded-3xl bg-ivory object-contain object-center" />
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-3xl border border-border bg-card p-8">
             <p className="text-xs uppercase tracking-widest text-gold">Clinic timings</p>
@@ -356,7 +356,7 @@ function Index() {
 
       {/* 16. Final CTA */}
       <section className="relative isolate overflow-hidden bg-foreground px-5 py-20 text-center text-background sm:py-24">
-        <img src={ctaImg.url} alt="The Bliss Skin Clinic logo over a soft gold clinic background" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={ctaImg.url} alt="The Bliss Skin Clinic logo over a soft gold clinic background" loading="lazy" width={1119} height={630} className="absolute inset-0 -z-20 h-full w-full bg-ivory object-contain object-center" />
         <div className="absolute inset-0 -z-10 bg-foreground/75" aria-hidden="true" />
         <h2 className="mx-auto max-w-3xl text-4xl font-semibold sm:text-5xl">That skin problem is not going to fix itself</h2>
         <p className="mx-auto mt-5 max-w-xl opacity-80">Speak to Dr. Mehnaaz's clinic today and get an honest opinion on what can be done.</p>
