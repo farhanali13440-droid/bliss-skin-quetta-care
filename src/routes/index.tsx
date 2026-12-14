@@ -81,7 +81,7 @@ function Index() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2">
           <a href="#top" className="flex shrink-0 items-center gap-2">
             <img src={logo.url} alt={`${CLINIC_NAME} logo`} className="h-12 w-12 shrink-0 object-contain mix-blend-multiply" />
-            <span className="hidden shrink-0 overflow-visible whitespace-nowrap font-serif text-base font-semibold leading-[1.15] text-clip sm:block">
+            <span data-testid="header-name" className="hidden shrink-0 flex-col font-serif text-base font-semibold leading-[1.15] sm:flex">
               <span className="block">The Bliss Skin Clinic</span>
               <span className="block text-gold">and Aesthetic</span>
             </span>
