@@ -25,90 +25,79 @@ const nav = [
 
 const benefits = [
   {
-    title: "Skin care tips",
-    line: "Simple, practical guidance for looking after your skin and understanding everyday skin concerns.",
+    title: "Acne aur acne scars",
+    line: "Acne, nishanat aur skin care ke bare mein simple aur general maloomat.",
   },
   {
-    title: "Acne and melasma guidance",
-    line: "General information about common concerns, treatment options and the importance of patience.",
+    title: "Melasma aur pigmentation",
+    line: "Melasma aur pigmentation ko samajhne, sun care aur treatment options ki rehnumai.",
   },
   {
-    title: "Hair fall care",
-    line: "Helpful guidance on hair fall and when a proper dermatology consultation may be useful.",
+    title: "Hair fall",
+    line: "Baalon ke girne ki wajoohat aur care ke bare mein general maloomat.",
   },
   {
-    title: "Laser and aesthetic treatments",
-    line: "Clear information about procedures offered at the clinic and what to discuss before treatment.",
+    title: "Laser hair removal",
+    line: "Laser treatment, sessions aur consultation se pehle zaroori maloomat.",
+  },
+  {
+    title: "Hydrafacial / PRP / aesthetic treatments",
+    line: "Hydrafacial, PRP aur aesthetic treatments ki general maloomat, baghair kisi claim ke.",
   },
   {
     title: "Myth vs fact",
-    line: "Honest explanations that replace common skin and hair myths with careful, respectful guidance.",
-  },
-  {
-    title: "Clinic and consultation updates",
-    line: "Clinic news and information about consultations, including how to ask about an appointment.",
-  },
-];
-
-const audiences = [
-  {
-    title: "Male and female patients",
-    line: "Men and women are both welcome to request joining and receive general skin and hair care guidance.",
-  },
-  {
-    title: "Patients in Quetta",
-    line: "Stay connected with clinic updates and learn about the care available at our Brewery Road clinic.",
-  },
-  {
-    title: "Online and remote patients",
-    line: "Useful for patients outside Quetta who want general guidance and clinic updates through WhatsApp.",
+    line: "Skin aur baalon se judi common misconceptions ki sahi aur aasaan explanation.",
   },
 ];
 
 const joinSteps = [
   {
-    title: "Tap the join button",
-    line: "Use any green join button on this page. It takes you to our official clinic WhatsApp number.",
+    title: "Button dabayen",
+    line: "Page par diya gaya green join button dabayen.",
   },
   {
-    title: "WhatsApp opens",
-    line: "Your WhatsApp chat with The Bliss Skin Clinic and Aesthetic opens with a message already written.",
+    title: "WhatsApp open hoga",
+    line: "Clinic ke official number ke saath WhatsApp chat khul jayegi.",
   },
   {
-    title: "Send the ready message",
-    line: "Send the message to request joining. Our team will guide you through the next steps on WhatsApp.",
+    title: "Ready message bhej dein",
+    line: "Pehle se likha message bhej dein, phir clinic team aap ko guide karegi.",
   },
 ];
 
 const communityFaqs = [
   {
-    q: "Is joining free?",
-    a: "Joining the community is through WhatsApp. Consultation charges are confirmed separately on WhatsApp.",
+    q: "Kya community free hai?",
+    a: "Ji, community join karne ki koi fees nahi, ye sirf maloomat ke liye hai. Consultation charges alag hain aur WhatsApp par confirm kiye jate hain.",
   },
   {
-    q: "Will my number be visible?",
-    a: "WhatsApp community settings control whether your number is visible to others. The clinic will guide you through the settings before you join.",
+    q: "Number sab ko nazar aayega?",
+    a: "WhatsApp community settings se number ki visibility control hoti hai, clinic team aap ko guide karegi.",
   },
   {
-    q: "Can I ask personal medical questions?",
-    a: "General guidance is shared in the community. Personal treatment needs a proper consultation with Dr. Mehnaaz Zaffar.",
+    q: "Kya personal masla yahan discuss kar sakte hain?",
+    a: "Community mein general maloomat di jati hai, personal ilaaj ke liye proper consultation zaroori hai.",
+  },
+  {
+    q: "Male aur female dono join kar sakte hain?",
+    a: "Ji, male aur female dono patients join kar sakte hain, Quetta aur online/remote patients bhi.",
   },
 ];
 
 export const Route = createFileRoute("/whatsapp-community")({
   head: () => ({
     meta: [
-      { title: `WhatsApp Community | ${CLINIC_NAME}` },
+      { title: `FREE WhatsApp Community | ${CLINIC_NAME}` },
       {
         name: "description",
         content:
-          "Request to join the WhatsApp Community of The Bliss Skin Clinic and Aesthetic for general skin and hair care guidance and clinic updates in Quetta.",
+          "Skin aur baalon ki general rehnumai ke liye The Bliss Skin Clinic and Aesthetic ki FREE WhatsApp Community join karein.",
       },
-      { property: "og:title", content: `WhatsApp Community | ${CLINIC_NAME}` },
+      { property: "og:title", content: `FREE WhatsApp Community | ${CLINIC_NAME}` },
       {
         property: "og:description",
         content:
-          "General skin and hair care guidance and clinic updates for male and female patients in Quetta and remote patients.",
+          "Male aur female patients ke liye acne, melasma, hair fall, laser aur skin care ki maloomat.",
       },
       { property: "og:type", content: "website" },
       {
@@ -161,10 +150,10 @@ function JoinButton() {
       href={COMMUNITY_JOIN_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-12 w-full max-w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-center text-sm font-medium text-whatsapp-foreground shadow-md transition hover:opacity-90 sm:w-auto sm:px-8 sm:text-base"
+      className="inline-flex min-h-12 w-full max-w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-center text-sm font-semibold text-whatsapp-foreground shadow-md transition hover:opacity-90 sm:w-auto sm:px-8 sm:text-base"
     >
       <WaIcon large />
-      Join the WhatsApp Community
+      FREE Community Join Karen
     </a>
   );
 }
@@ -203,7 +192,7 @@ function WhatsAppCommunity() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-foreground sm:pb-0">
       <div className="bg-foreground px-5 py-2 text-xs text-background">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-between">
           <span>
@@ -308,23 +297,35 @@ function WhatsAppCommunity() {
           className="relative overflow-hidden bg-ivory px-5 pb-16 pt-14 sm:pt-20"
         >
           <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-gold-soft/60 blur-3xl" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
             <div className="text-center lg:text-left">
               <p className="text-xs uppercase tracking-[0.25em] text-gold">
-                WhatsApp Community · Quetta · For Men &amp; Women
+                {CLINIC_NAME} · Quetta
               </p>
-              <h1 className="mt-5 text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1.08]">
-                Join Our WhatsApp Community
+              <h1 className="mt-5 text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.12]">
+                Skin aur baalon ki rehnumai ke liye{" "}
+                <span className="inline-block rounded-xl bg-gold-gradient px-3 py-1 font-sans text-[0.78em] font-semibold tracking-tight text-primary-foreground shadow-md ring-2 ring-gold-soft">
+                  FREE
+                </span>{" "}
+                WhatsApp Community
               </h1>
               <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground lg:mx-0">
-                For male and female patients in Quetta, with general skin and hair care
-                guidance and clinic updates from {CLINIC_NAME}.
+                Male aur female patients ke liye — acne, melasma, hair fall, laser aur skin
+                care ki maloomat.
               </p>
               <div className="mt-8 flex justify-center lg:justify-start">
                 <JoinButton />
               </div>
-              <p className="mt-4 text-sm text-muted-foreground">
-                Request joining through our official clinic WhatsApp number.
+              <div
+                data-testid="hero-quick-steps"
+                className="mx-auto mt-5 grid max-w-xl grid-cols-3 gap-2 text-center text-xs font-medium sm:text-sm lg:mx-0 lg:text-left"
+              >
+                <span>1. Button dabayen</span>
+                <span>2. WhatsApp open hoga</span>
+                <span>3. Message bhej dein</span>
+              </div>
+              <p className="mt-4 text-sm font-semibold text-gold">
+                Koi fees nahi. Sirf maloomat ke liye hai.
               </p>
             </div>
             <div className="mx-auto w-full max-w-xl overflow-hidden rounded-[2rem] border border-gold-soft bg-ivory shadow-sm">
@@ -340,10 +341,49 @@ function WhatsAppCommunity() {
           </div>
         </section>
 
+        <section aria-label="Clinic trust highlights" className="border-y border-border bg-background px-5 py-8">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 md:grid-cols-4">
+            {["FCPS Dermatologist", "10 Years Experience", "50,000+ Patients", "Quetta"].map(
+              (item) => (
+                <div key={item} className="border-l-2 border-gold pl-4">
+                  <p className="font-serif text-xl font-semibold leading-tight">{item}</p>
+                </div>
+              ),
+            )}
+          </div>
+        </section>
+
+        <Section eyebrow="Qualified aur experienced care" title="Apni doctor se milen">
+          <div className="grid items-center gap-8 rounded-[2rem] border border-gold-soft bg-ivory p-6 sm:p-10 lg:grid-cols-[0.75fr_1.25fr] lg:p-12">
+            <div className="mx-auto w-full max-w-64 rounded-[2rem] bg-background p-6 shadow-sm">
+              <img
+                src={logo.url}
+                alt={`${CLINIC_NAME} logo`}
+                loading="lazy"
+                width={512}
+                height={512}
+                className="block h-auto w-full object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <div className="text-center lg:text-left">
+              <h3 className="text-3xl font-semibold">Dr. Mehnaaz Zaffar</h3>
+              <p className="mt-4 text-lg text-gold">
+                MBBS, MCPS (Med), FCPS (Derm), Certified Aesthetic Physician
+              </p>
+              <p className="mt-5 text-muted-foreground">
+                Skin, hair aur aesthetic concerns ki qualified dermatologist se sahi rehnumai
+                hasil karein. Har personal treatment plan proper consultation aur examination ke
+                baad tay hota hai.
+              </p>
+            </div>
+          </div>
+        </Section>
+
         <Section
-          eyebrow="Community benefits"
-          title="What you will get in the community"
-          intro="General education and clinic information, shared in clear and simple language."
+          eyebrow="Aasaan aur useful maloomat"
+          title="Community mein kya milega"
+          intro="General skin aur hair care ki maloomat, clinic updates aur myths ki sahi explanation."
+          ivory
         >
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((benefit, index) => (
@@ -363,29 +403,45 @@ function WhatsAppCommunity() {
           </div>
         </Section>
 
-        <Section
-          eyebrow="Everyone is welcome"
-          title="Who can join"
-          intro="The community is for people who want general guidance and reliable clinic updates."
-          ivory
-        >
-          <div className="grid gap-5 md:grid-cols-3">
-            {audiences.map((audience) => (
-              <article
-                key={audience.title}
-                className="rounded-3xl border-t-2 border-gold bg-card p-6 lg:p-8"
-              >
-                <h3 className="text-2xl font-semibold leading-snug">{audience.title}</h3>
-                <p className="mt-3 text-muted-foreground">{audience.line}</p>
-              </article>
-            ))}
+        <section className="px-5 py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl rounded-[2rem] bg-foreground p-6 text-background sm:p-10 lg:p-12">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+              <div>
+                <p className="text-xs uppercase tracking-[0.25em] text-gold-soft">
+                  Clinic timing aur location
+                </p>
+                <h2 className="mt-3 text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
+                  Clinic ki maloomat
+                </h2>
+                <p className="mt-5 text-lg">WhatsApp: {PHONE_DISPLAY}</p>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="rounded-2xl border border-background/20 p-5">
+                  <p className="text-xs uppercase tracking-widest text-gold-soft">Address</p>
+                  <p className="mt-3 leading-relaxed">{ADDRESS}</p>
+                </div>
+                <div className="rounded-2xl border border-background/20 p-5">
+                  <p className="text-xs uppercase tracking-widest text-gold-soft">Timings</p>
+                  <p className="mt-3 font-serif text-2xl font-semibold">{TIMINGS}</p>
+                  <a
+                    href={WA}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-gold-soft"
+                  >
+                    <WaIcon />WhatsApp: {PHONE_DISPLAY}
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
-        </Section>
+        </section>
 
         <Section
-          eyebrow="Simple and clear"
-          title="How to join"
-          intro="There is no separate community invite link. Simply send your request to the clinic on WhatsApp."
+          eyebrow="Sirf 3 steps"
+          title="Join karna bohat asaan hai"
+          intro="Koi community invite link nahi chahiye — clinic ko ready WhatsApp message bhej kar join request karein."
+          ivory
         >
           <div className="grid gap-6 md:grid-cols-3">
             {joinSteps.map((step, index) => (
@@ -403,45 +459,7 @@ function WhatsAppCommunity() {
           </div>
         </Section>
 
-        <section className="bg-ivory px-5 py-16 sm:py-20">
-          <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-foreground text-background">
-            <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:p-12">
-              <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-gold-soft">
-                  About the clinic
-                </p>
-                <h2 className="mt-3 text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
-                  {CLINIC_NAME}
-                </h2>
-                <p className="mt-5 text-lg">Dr. Mehnaaz Zaffar · FCPS (Derm)</p>
-                <div className="mt-6 grid grid-cols-2 gap-4">
-                  <div className="border-l-2 border-gold pl-4">
-                    <p className="font-serif text-2xl font-semibold">10 years</p>
-                    <p className="mt-1 text-sm opacity-80">Experience</p>
-                  </div>
-                  <div className="border-l-2 border-gold pl-4">
-                    <p className="font-serif text-2xl font-semibold">50,000+</p>
-                    <p className="mt-1 text-sm opacity-80">Patients</p>
-                  </div>
-                </div>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="rounded-2xl border border-background/20 p-5">
-                  <p className="text-xs uppercase tracking-widest text-gold-soft">Address</p>
-                  <p className="mt-3 leading-relaxed">{ADDRESS}</p>
-                </div>
-                <div className="rounded-2xl border border-background/20 p-5">
-                  <p className="text-xs uppercase tracking-widest text-gold-soft">
-                    Clinic timings
-                  </p>
-                  <p className="mt-3 font-serif text-2xl font-semibold">{TIMINGS}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <Section eyebrow="Community FAQs" title="Questions before you join">
+        <Section eyebrow="Aap ke sawaal" title="FAQs">
           <div className="mx-auto max-w-3xl space-y-3">
             {communityFaqs.map((faq) => (
               <details
@@ -460,12 +478,15 @@ function WhatsAppCommunity() {
 
         <section className="bg-ivory px-5 py-16 text-center sm:py-20">
           <div className="mx-auto max-w-4xl rounded-[2rem] border border-gold-soft bg-background p-6 shadow-sm sm:p-10 lg:p-14">
-            <p className="text-xs uppercase tracking-[0.25em] text-gold">Stay connected</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-gold">
+              Skin aur hair care ki rehnumai
+            </p>
             <h2 className="mx-auto mt-3 max-w-2xl text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
-              Ask to join our WhatsApp Community
+              Aaj hi WhatsApp Community join karein
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-              Send the ready message to our clinic team and we will guide you through joining.
+              Green button dabayen, ready message bhej dein aur clinic team se joining ki
+              rehnumai lein.
             </p>
             <div className="mt-8 flex justify-center">
               <JoinButton />
@@ -512,6 +533,13 @@ function WhatsAppCommunity() {
           <p className="text-xs text-muted-foreground">© {CLINIC_NAME}</p>
         </div>
       </footer>
+
+      <div
+        data-testid="community-mobile-join"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-lg sm:hidden"
+      >
+        <JoinButton />
+      </div>
     </div>
   );
 }
