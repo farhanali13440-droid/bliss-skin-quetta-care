@@ -1,7 +1,7 @@
 export const CLINIC_NAME = "The Bliss Skin Clinic and Aesthetic";
-export const PHONE_DISPLAY = "0312 2812639";
-export const TEL = "tel:+923122812639";
-export const WA = "https://wa.me/923122812639";
+export const PHONE_DISPLAY = "0321 8102351";
+export const TEL = "tel:+923218102351";
+export const WA = "https://wa.me/923218102351";
 export const ADDRESS = "A-One City Housing Scheme Phase One, near Al-Arif Plaza, Brewery Road, Quetta";
 export const TIMINGS = "3:00 PM - 10:00 PM";
 export const LANGUAGES = ["Urdu", "English", "Pashto", "Balochi", "Brahui"];

@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: `${CLINIC_NAME} | Dermatologist in Quetta` },
-      { name: "description", content: "Skin, hair and aesthetic care in Quetta by Dr. Mehnaaz Zaffar, FCPS (Derm), 10 years experience. Call or WhatsApp 0312 2812639." },
+      { name: "description", content: "Skin, hair and aesthetic care in Quetta by Dr. Mehnaaz Zaffar, FCPS (Derm), 10 years experience. Call or WhatsApp 0321 8102351." },
       { property: "og:title", content: CLINIC_NAME },
       { property: "og:description", content: "Expert skin, hair and aesthetic care in Quetta by a qualified dermatologist." },
       { property: "og:type", content: "website" },
