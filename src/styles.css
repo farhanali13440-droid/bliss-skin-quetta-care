@@ -142,6 +142,8 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --whatsapp: oklch(0.55 0.12 165);
+  --whatsapp-foreground: oklch(0.129 0.042 264.695);
 }
 
 @layer base {
@@ -161,6 +163,8 @@
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-ivory: var(--ivory);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
 }
 :root {
   --background: oklch(0.995 0.003 85);
@@ -176,6 +180,8 @@
   --muted-foreground: oklch(0.5 0.01 60);
   --border: oklch(0.9 0.025 85);
   --ring: oklch(0.62 0.12 75);
+  --whatsapp: oklch(0.45 0.11 165);
+  --whatsapp-foreground: oklch(0.995 0.003 85);
   --gradient-gold: linear-gradient(135deg, oklch(0.7 0.13 82), oklch(0.55 0.11 68));
 }
 body { font-family: var(--font-sans); }

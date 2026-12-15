@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import logo from "@/assets/bliss-logo.jpg.asset.json";
 import heroImg from "@/assets/bliss-skin-clinic-quetta-hero.jpg.asset.json";
@@ -396,6 +396,7 @@ function Index() {
           <p className="font-serif text-2xl font-semibold">{CLINIC_NAME}</p>
           <p className="max-w-md text-sm text-muted-foreground">{ADDRESS}</p>
           <p className="text-sm">{TIMINGS} · <a href={TEL} className="inline-flex min-h-11 items-center text-gold">{PHONE_DISPLAY}</a> · <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-gold">WhatsApp</a></p>
+          <Link to="/whatsapp-community" className="inline-flex min-h-11 items-center rounded-full border border-gold px-5 text-sm font-medium text-gold transition hover:bg-gold-soft/40">WhatsApp Community</Link>
           <p className="mt-4 max-w-xl text-xs text-muted-foreground">Disclaimer: Results vary from patient to patient. Treatment plans are decided after proper consultation and examination.</p>
           <p className="text-xs text-muted-foreground">© {CLINIC_NAME}</p>
         </div>
