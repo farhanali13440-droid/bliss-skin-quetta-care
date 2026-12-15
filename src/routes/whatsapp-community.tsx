@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import logo from "@/assets/bliss-logo.jpg.asset.json";
 import receptionImg from "@/assets/clinic-reception-welcome-bliss-skin-clinic-quetta.jpg.asset.json";
+import interiorImg from "@/assets/bliss-skin-clinic-interior-quetta.jpg.asset.json";
 import {
   ADDRESS,
   CLINIC_NAME,
@@ -11,6 +12,8 @@ import {
   WA,
   waText,
 } from "@/lib/clinic";
+
+const DOCTOR_CHIPS = ["Acne & Acne Scars", "Melasma", "Hair Fall", "Laser Hair Removal", "PRP", "Hydrafacial"];
 
 const COMMUNITY_JOIN_URL =
   "https://wa.me/923122812639?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20join%20The%20Bliss%20Skin%20Clinic%20and%20Aesthetic%20WhatsApp%20Community.";
@@ -23,64 +26,28 @@ const nav = [
   ["Contact", "/#contact"],
 ] as const;
 
-const benefits = [
-  {
-    title: "Acne aur acne scars",
-    line: "Acne, nishanat aur skin care ke bare mein simple aur general maloomat.",
-  },
-  {
-    title: "Melasma aur pigmentation",
-    line: "Melasma aur pigmentation ko samajhne, sun care aur treatment options ki rehnumai.",
-  },
-  {
-    title: "Hair fall",
-    line: "Baalon ke girne ki wajoohat aur care ke bare mein general maloomat.",
-  },
-  {
-    title: "Laser hair removal",
-    line: "Laser treatment, sessions aur consultation se pehle zaroori maloomat.",
-  },
-  {
-    title: "Hydrafacial / PRP / aesthetic treatments",
-    line: "Hydrafacial, PRP aur aesthetic treatments ki general maloomat, baghair kisi claim ke.",
-  },
-  {
-    title: "Myth vs fact",
-    line: "Skin aur baalon se judi common misconceptions ki sahi aur aasaan explanation.",
-  },
-];
-
 const joinSteps = [
-  {
-    title: "Button dabayen",
-    line: "Page par diya gaya green join button dabayen.",
-  },
-  {
-    title: "WhatsApp open hoga",
-    line: "Clinic ke official number ke saath WhatsApp chat khul jayegi.",
-  },
-  {
-    title: "Ready message bhej dein",
-    line: "Pehle se likha message bhej dein, phir clinic team aap ko guide karegi.",
-  },
+  "Button par click karein",
+  "WhatsApp par message bhej dein",
+  "Updates aur guidance hasil karein",
 ];
 
 const communityFaqs = [
   {
     q: "Kya community free hai?",
-    a: "Ji, community join karne ki koi fees nahi, ye sirf maloomat ke liye hai. Consultation charges alag hain aur WhatsApp par confirm kiye jate hain.",
+    a: "Ji haan, community bilkul free hai. Ye sirf general maloomat ke liye hai.",
   },
   {
     q: "Number sab ko nazar aayega?",
-    a: "WhatsApp community settings se number ki visibility control hoti hai, clinic team aap ko guide karegi.",
+    a: "Number ki visibility WhatsApp settings par depend karti hai. Clinic team guide karegi.",
   },
   {
     q: "Kya personal masla yahan discuss kar sakte hain?",
-    a: "Community mein general maloomat di jati hai, personal ilaaj ke liye proper consultation zaroori hai.",
+    a: "Yahan general maloomat milti hai. Personal ilaaj ke liye consultation zaroori hai.",
   },
   {
     q: "Male aur female dono join kar sakte hain?",
-    a: "Ji, male aur female dono patients join kar sakte hain, Quetta aur online/remote patients bhi.",
+    a: "Ji haan, male aur female dono join kar sakte hain.",
   },
 ];
 
@@ -155,36 +122,6 @@ function JoinButton() {
       <WaIcon large />
       FREE Community Join Karen
     </a>
-  );
-}
-
-function Section({
-  eyebrow,
-  title,
-  intro,
-  children,
-  ivory = false,
-}: {
-  eyebrow: string;
-  title: string;
-  intro?: string;
-  children: ReactNode;
-  ivory?: boolean;
-}) {
-  return (
-    <section className={`px-5 py-16 sm:py-20 lg:py-24 ${ivory ? "bg-ivory" : ""}`}>
-      <div className="mx-auto max-w-6xl">
-        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-          <p className="text-xs uppercase tracking-[0.25em] text-gold">{eyebrow}</p>
-          <h2 className="mt-3 text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
-            {title}
-          </h2>
-          <div className="mx-auto mt-5 h-px w-16 bg-gold" />
-          {intro && <p className="mt-5 text-muted-foreground">{intro}</p>}
-        </div>
-        {children}
-      </div>
-    </section>
   );
 }
 
@@ -292,27 +229,20 @@ function WhatsAppCommunity() {
       </header>
 
       <main>
-        <section
-          id="top"
-          className="relative overflow-hidden bg-ivory px-5 pb-16 pt-14 sm:pt-20"
-        >
+        <section id="top" className="relative overflow-hidden bg-ivory px-5 pb-16 pt-12 sm:pt-20">
           <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-gold-soft/60 blur-3xl" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
             <div className="text-center lg:text-left">
               <p className="text-xs uppercase tracking-[0.25em] text-gold">
-                {CLINIC_NAME} · Quetta
+                The Bliss Skin Clinic and Aesthetic — Quetta
               </p>
-              <h1 className="mt-5 text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.12]">
+              <h1 className="mt-5 text-[clamp(2.1rem,4.6vw,3.75rem)] font-semibold leading-[1.12]">
                 Skin aur baalon ki rehnumai ke liye{" "}
                 <span className="inline-block rounded-xl bg-gold-gradient px-3 py-1 font-sans text-[0.78em] font-semibold tracking-tight text-primary-foreground shadow-md ring-2 ring-gold-soft">
                   FREE
                 </span>{" "}
                 WhatsApp Community
               </h1>
-              <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground lg:mx-0">
-                Male aur female patients ke liye — acne, melasma, hair fall, laser aur skin
-                care ki maloomat.
-              </p>
               <div className="mt-8 flex justify-center lg:justify-start">
                 <JoinButton />
               </div>
@@ -342,151 +272,117 @@ function WhatsAppCommunity() {
         </section>
 
         <section aria-label="Clinic trust highlights" className="border-y border-border bg-background px-5 py-8">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 md:grid-cols-4">
-            {["FCPS Dermatologist", "10 Years Experience", "50,000+ Patients", "Quetta"].map(
-              (item) => (
-                <div key={item} className="border-l-2 border-gold pl-4">
-                  <p className="font-serif text-xl font-semibold leading-tight">{item}</p>
-                </div>
-              ),
-            )}
+          <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-3">
+            {["10 Years Experience", "50,000+ Patients Treated", "FCPS Dermatologist"].map((item) => (
+              <div key={item} className="border-l-2 border-gold pl-4">
+                <p className="font-serif text-xl font-semibold leading-tight">{item}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        <Section eyebrow="Qualified aur experienced care" title="Apni doctor se milen">
-          <div className="grid items-center gap-8 rounded-[2rem] border border-gold-soft bg-ivory p-6 sm:p-10 lg:grid-cols-[0.75fr_1.25fr] lg:p-12">
-            <div className="mx-auto w-full max-w-64 rounded-[2rem] bg-background p-6 shadow-sm">
+        <section className="px-5 py-16 sm:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 rounded-[2rem] border border-gold-soft bg-ivory p-6 sm:p-10 lg:grid-cols-2 lg:p-12">
+            <div className="overflow-hidden rounded-3xl bg-background">
               <img
-                src={logo.url}
-                alt={`${CLINIC_NAME} logo`}
+                src={interiorImg.url}
+                alt="Gold and white reception and treatment area inside Bliss Skin Clinic Quetta"
                 loading="lazy"
-                width={512}
-                height={512}
-                className="block h-auto w-full object-contain object-center mix-blend-multiply"
+                className="block h-auto w-full object-contain object-center"
               />
             </div>
             <div className="text-center lg:text-left">
-              <h3 className="text-3xl font-semibold">Dr. Mehnaaz Zaffar</h3>
-              <p className="mt-4 text-lg text-gold">
-                MBBS, MCPS (Med), FCPS (Derm), Certified Aesthetic Physician
+              <h2 className="text-xs uppercase tracking-[0.25em] text-gold">Meet your doctor</h2>
+              <p className="mt-3 font-serif text-[clamp(2rem,4vw,2.75rem)] font-semibold leading-tight">
+                Dr. Mehnaaz Zaffar
               </p>
-              <p className="mt-5 text-muted-foreground">
-                Skin, hair aur aesthetic concerns ki qualified dermatologist se sahi rehnumai
-                hasil karein. Har personal treatment plan proper consultation aur examination ke
-                baad tay hota hai.
+              <p className="mt-3 text-gold">
+                Dermatologist | MBBS, MCPS (Med), FCPS (Derm), Certified Aesthetic Physician
               </p>
-            </div>
-          </div>
-        </Section>
-
-        <Section
-          eyebrow="Aasaan aur useful maloomat"
-          title="Community mein kya milega"
-          intro="General skin aur hair care ki maloomat, clinic updates aur myths ki sahi explanation."
-          ivory
-        >
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map((benefit, index) => (
-              <article
-                key={benefit.title}
-                className="rounded-3xl border border-border bg-card p-6 lg:p-8"
-              >
-                <span className="font-serif text-3xl text-gold">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 text-2xl font-semibold leading-snug">
-                  {benefit.title}
-                </h3>
-                <p className="mt-3 text-muted-foreground">{benefit.line}</p>
-              </article>
-            ))}
-          </div>
-        </Section>
-
-        <section className="px-5 py-16 sm:py-20">
-          <div className="mx-auto max-w-6xl rounded-[2rem] bg-foreground p-6 text-background sm:p-10 lg:p-12">
-            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-              <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-gold-soft">
-                  Clinic timing aur location
-                </p>
-                <h2 className="mt-3 text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
-                  Clinic ki maloomat
-                </h2>
-                <p className="mt-5 text-lg">WhatsApp: {PHONE_DISPLAY}</p>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="rounded-2xl border border-background/20 p-5">
-                  <p className="text-xs uppercase tracking-widest text-gold-soft">Address</p>
-                  <p className="mt-3 leading-relaxed">{ADDRESS}</p>
-                </div>
-                <div className="rounded-2xl border border-background/20 p-5">
-                  <p className="text-xs uppercase tracking-widest text-gold-soft">Timings</p>
-                  <p className="mt-3 font-serif text-2xl font-semibold">{TIMINGS}</p>
-                  <a
-                    href={WA}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-gold-soft"
-                  >
-                    <WaIcon />WhatsApp: {PHONE_DISPLAY}
-                  </a>
-                </div>
-              </div>
+              <p className="mt-4 font-serif text-xl italic">Healthy Skin. Confident You. Expert Care.</p>
+              <ul className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
+                {DOCTOR_CHIPS.map((c) => (
+                  <li key={c} className="rounded-full border border-gold bg-background px-4 py-2 text-sm">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm font-medium">Brewery Road, Quetta</p>
             </div>
           </div>
         </section>
 
-        <Section
-          eyebrow="Sirf 3 steps"
-          title="Join karna bohat asaan hai"
-          intro="Koi community invite link nahi chahiye — clinic ko ready WhatsApp message bhej kar join request karein."
-          ivory
-        >
-          <div className="grid gap-6 md:grid-cols-3">
-            {joinSteps.map((step, index) => (
-              <article
-                key={step.title}
-                className="rounded-3xl border border-border bg-card p-6 lg:p-8"
+        <section className="bg-ivory px-5 py-16 sm:py-20">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
+              Clinic timings aur locations
+            </h2>
+            <div className="mx-auto mt-5 h-px w-16 bg-gold" />
+            <div className="mt-8 rounded-3xl border border-gold-soft bg-card p-6 sm:p-10">
+              <p className="font-serif text-2xl font-semibold">{CLINIC_NAME}</p>
+              <p className="mt-3 text-muted-foreground">{ADDRESS}</p>
+              <p className="mt-4 text-xl font-bold">3:00 PM – 10:00 PM</p>
+              <a
+                href={WA}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-gold"
               >
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-gold-gradient font-serif text-2xl text-primary-foreground">
-                  {index + 1}
-                </span>
-                <h3 className="mt-5 text-2xl font-semibold leading-snug">{step.title}</h3>
-                <p className="mt-3 text-muted-foreground">{step.line}</p>
-              </article>
-            ))}
+                <WaIcon />WhatsApp: {PHONE_DISPLAY}
+              </a>
+            </div>
           </div>
-        </Section>
+        </section>
 
-        <Section eyebrow="Aap ke sawaal" title="FAQs">
-          <div className="mx-auto max-w-3xl space-y-3">
-            {communityFaqs.map((faq) => (
-              <details
-                key={faq.q}
-                className="group rounded-2xl border border-border bg-card px-5 py-4 sm:px-6 sm:py-5"
-              >
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold">
-                  {faq.q}
-                  <span className="shrink-0 text-gold transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-muted-foreground">{faq.a}</p>
-              </details>
-            ))}
+        <section className="px-5 py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-center text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
+              Join karna bohat asaan hai
+            </h2>
+            <div className="mx-auto mt-5 h-px w-16 bg-gold" />
+            <ol className="mt-10 grid gap-5 md:grid-cols-3">
+              {joinSteps.map((step, i) => (
+                <li key={step} className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6">
+                  <span className="font-serif text-3xl font-semibold text-gold">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-lg font-semibold">{step}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-        </Section>
+        </section>
 
-        <section className="bg-ivory px-5 py-16 text-center sm:py-20">
-          <div className="mx-auto max-w-4xl rounded-[2rem] border border-gold-soft bg-background p-6 shadow-sm sm:p-10 lg:p-14">
-            <p className="text-xs uppercase tracking-[0.25em] text-gold">
-              Skin aur hair care ki rehnumai
-            </p>
-            <h2 className="mx-auto mt-3 max-w-2xl text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
+        <section className="bg-ivory px-5 py-16 sm:py-20">
+          <div className="mx-auto max-w-3xl">
+            <div className="text-center">
+              <p className="text-xs uppercase tracking-[0.25em] text-gold">Aapke sawalat</p>
+              <h2 className="mt-3 text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
+                Aksar poochay janay walay sawal
+              </h2>
+              <div className="mx-auto mt-5 h-px w-16 bg-gold" />
+            </div>
+            <div className="mt-10 space-y-3">
+              {communityFaqs.map((faq) => (
+                <details key={faq.q} className="group rounded-2xl border border-border bg-card px-5 py-4 sm:px-6 sm:py-5">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold">
+                    {faq.q}
+                    <span className="shrink-0 text-gold transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 text-muted-foreground">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 py-16 text-center sm:py-20">
+          <div className="mx-auto max-w-4xl rounded-[2rem] border border-gold-soft bg-ivory p-6 shadow-sm sm:p-10 lg:p-14">
+            <h2 className="mx-auto max-w-2xl text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
               Aaj hi WhatsApp Community join karein
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-              Green button dabayen, ready message bhej dein aur clinic team se joining ki
-              rehnumai lein.
+              Skin aur baalon ki sehat ke liye, maloomat se pehla qadam uthayein.
             </p>
             <div className="mt-8 flex justify-center">
               <JoinButton />
