@@ -31,3 +31,4 @@ use the editor.
 
 ## Project rules
 - Single landing page in src/routes/index.tsx with section anchors; content data lives in src/lib/clinic.ts. Why: one-page clinic site, all CTAs go to phone/WhatsApp.
+- Keep the WhatsApp Community header page-specific in src/routes/whatsapp-community.tsx so its always-visible name, Call and join CTA do not alter the homepage header.

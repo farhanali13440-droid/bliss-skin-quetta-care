@@ -10,7 +10,6 @@ import {
   TEL,
   TIMINGS,
   WA,
-  waText,
 } from "@/lib/clinic";
 
 const DOCTOR_CHIPS = ["Acne & Acne Scars", "Melasma", "Hair Fall", "Laser Hair Removal", "PRP", "Hydrafacial"];
@@ -26,29 +25,13 @@ const nav = [
   ["Contact", "/#contact"],
 ] as const;
 
-const joinSteps = [
-  "Button par click karein",
-  "WhatsApp par message bhej dein",
-  "Updates aur guidance hasil karein",
-];
-
-const communityFaqs = [
-  {
-    q: "Kya community free hai?",
-    a: "Ji haan, community bilkul free hai. Ye sirf general maloomat ke liye hai.",
-  },
-  {
-    q: "Number sab ko nazar aayega?",
-    a: "Number ki visibility WhatsApp settings par depend karti hai. Clinic team guide karegi.",
-  },
-  {
-    q: "Kya personal masla yahan discuss kar sakte hain?",
-    a: "Yahan general maloomat milti hai. Personal ilaaj ke liye consultation zaroori hai.",
-  },
-  {
-    q: "Male aur female dono join kar sakte hain?",
-    a: "Ji haan, male aur female dono join kar sakte hain.",
-  },
+const communityTopics = [
+  { title: "Acne aur acne scars", line: "Acne aur nishanon ke bare mein aam rehnumai." },
+  { title: "Melasma aur pigmentation", line: "Pigmentation aur dhoop se hifazat ki maloomat." },
+  { title: "Hair fall", line: "Baalon ki dekhbhal ke liye aam mashwaray." },
+  { title: "Laser hair removal", line: "Laser ke sessions aur ehtiyat ki maloomat." },
+  { title: "Hydrafacial / PRP / aesthetic maloomat", line: "In treatments ke bare mein bunyadi maloomat." },
+  { title: "Myth vs fact", line: "Skin care ki ghalat fehmiyon aur haqaiq ko samjhein." },
 ];
 
 export const Route = createFileRoute("/whatsapp-community")({
@@ -146,8 +129,8 @@ function WhatsAppCommunity() {
       </div>
 
       <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2">
-          <a href="/#top" className="flex shrink-0 items-center gap-2">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
+          <a href="/#top" className="flex min-w-0 items-center gap-2">
             <img
               src={logo.url}
               alt={`${CLINIC_NAME} logo`}
@@ -155,54 +138,33 @@ function WhatsAppCommunity() {
             />
             <span
               data-testid="header-name"
-              className="hidden shrink-0 flex-col font-serif text-base font-semibold leading-[1.15] sm:flex"
+              className="flex flex-col font-serif text-sm font-semibold leading-[1.15] sm:text-base"
             >
               <span className="block">The Bliss Skin Clinic</span>
               <span className="block text-gold">and Aesthetic</span>
             </span>
           </a>
-          <nav
-            className="hidden shrink-0 items-center gap-3 whitespace-nowrap text-xs lg:flex xl:gap-6 xl:text-sm"
-            aria-label="Main"
+          <a
+            href={TEL}
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-gold px-3 py-2 text-sm font-medium text-gold transition hover:bg-gold-soft/40 lg:col-start-3 lg:row-start-1"
           >
-            {nav.map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                className="inline-flex min-h-11 items-center hover:text-gold"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-          <div className="flex shrink-0 items-center gap-2">
+            <PhoneIcon />Call
+          </a>
+          <div className="col-span-2 flex min-w-0 items-center gap-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:justify-end">
             <a
-              href={TEL}
-              aria-label="Call"
-              className="grid h-11 w-11 place-items-center rounded-full border border-gold text-gold sm:hidden"
-            >
-              <PhoneIcon />
-            </a>
-            <a
-              href={TEL}
-              className="hidden min-h-11 items-center justify-center gap-2 rounded-full border border-gold px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold-soft/40 sm:inline-flex"
-            >
-              <PhoneIcon />Call
-            </a>
-            <a
-              href={waText("Hello, I would like to book a consultation.")}
+              href={COMMUNITY_JOIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold-gradient px-4 py-2 text-sm font-medium text-primary-foreground shadow-md transition hover:opacity-90"
+              className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-whatsapp px-3 py-3 text-center text-sm font-semibold text-whatsapp-foreground shadow-md transition hover:opacity-90 lg:flex-none lg:px-6"
             >
-              <WaIcon />WhatsApp
+              <WaIcon />FREE WhatsApp Community
             </a>
             <button
               type="button"
               onClick={() => setOpen(!open)}
               aria-label="Menu"
               aria-expanded={open}
-              className="grid h-11 w-11 place-items-center lg:hidden"
+              className="grid h-11 w-11 shrink-0 place-items-center lg:hidden"
             >
               <span className="space-y-1.5">
                 <span className="block h-px w-5 bg-foreground" />
@@ -211,6 +173,16 @@ function WhatsAppCommunity() {
               </span>
             </button>
           </div>
+          <nav
+            className="col-span-3 hidden items-center justify-center gap-6 text-sm lg:flex"
+            aria-label="Main"
+          >
+            {nav.map(([label, href]) => (
+              <a key={href} href={href} className="inline-flex min-h-11 items-center hover:text-gold">
+                {label}
+              </a>
+            ))}
+          </nav>
         </div>
         {open && (
           <nav className="border-t border-border px-5 py-3 lg:hidden" aria-label="Mobile">
@@ -271,13 +243,23 @@ function WhatsAppCommunity() {
           </div>
         </section>
 
-        <section aria-label="Clinic trust highlights" className="border-y border-border bg-background px-5 py-8">
-          <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-3">
-            {["10 Years Experience", "50,000+ Patients Treated", "FCPS Dermatologist"].map((item) => (
-              <div key={item} className="border-l-2 border-gold pl-4">
-                <p className="font-serif text-xl font-semibold leading-tight">{item}</p>
-              </div>
-            ))}
+        <section aria-labelledby="community-topics-heading" className="px-5 py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl">
+            <h2 id="community-topics-heading" className="text-center text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
+              Community mein kya milega
+            </h2>
+            <div className="mx-auto mt-5 h-px w-16 bg-gold" />
+            <div data-testid="community-topics" className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {communityTopics.map((topic) => (
+                <article key={topic.title} className="rounded-3xl border border-gold-soft bg-ivory p-6">
+                  <h3 className="font-serif text-xl font-semibold leading-tight">{topic.title}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">{topic.line}</p>
+                </article>
+              ))}
+            </div>
+            <div className="mt-8 flex justify-center">
+              <JoinButton />
+            </div>
           </div>
         </section>
 
@@ -288,6 +270,8 @@ function WhatsAppCommunity() {
                 src={interiorImg.url}
                 alt="Gold and white reception and treatment area inside Bliss Skin Clinic Quetta"
                 loading="lazy"
+                width={1119}
+                height={630}
                 className="block h-auto w-full object-contain object-center"
               />
             </div>
@@ -309,86 +293,12 @@ function WhatsAppCommunity() {
               </ul>
               <p className="mt-5 text-sm font-medium">Brewery Road, Quetta</p>
             </div>
-          </div>
-        </section>
-
-        <section className="bg-ivory px-5 py-16 sm:py-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
-              Clinic timings aur locations
-            </h2>
-            <div className="mx-auto mt-5 h-px w-16 bg-gold" />
-            <div className="mt-8 rounded-3xl border border-gold-soft bg-card p-6 sm:p-10">
-              <p className="font-serif text-2xl font-semibold">{CLINIC_NAME}</p>
-              <p className="mt-3 text-muted-foreground">{ADDRESS}</p>
-              <p className="mt-4 text-xl font-bold">3:00 PM – 10:00 PM</p>
-              <a
-                href={WA}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-gold"
-              >
-                <WaIcon />WhatsApp: {PHONE_DISPLAY}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className="px-5 py-16 sm:py-20">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="text-center text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
-              Join karna bohat asaan hai
-            </h2>
-            <div className="mx-auto mt-5 h-px w-16 bg-gold" />
-            <ol className="mt-10 grid gap-5 md:grid-cols-3">
-              {joinSteps.map((step, i) => (
-                <li key={step} className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6">
-                  <span className="font-serif text-3xl font-semibold text-gold">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-lg font-semibold">{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="bg-ivory px-5 py-16 sm:py-20">
-          <div className="mx-auto max-w-3xl">
-            <div className="text-center">
-              <p className="text-xs uppercase tracking-[0.25em] text-gold">Aapke sawalat</p>
-              <h2 className="mt-3 text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
-                Aksar poochay janay walay sawal
-              </h2>
-              <div className="mx-auto mt-5 h-px w-16 bg-gold" />
-            </div>
-            <div className="mt-10 space-y-3">
-              {communityFaqs.map((faq) => (
-                <details key={faq.q} className="group rounded-2xl border border-border bg-card px-5 py-4 sm:px-6 sm:py-5">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl font-semibold">
-                    {faq.q}
-                    <span className="shrink-0 text-gold transition group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 text-muted-foreground">{faq.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="px-5 py-16 text-center sm:py-20">
-          <div className="mx-auto max-w-4xl rounded-[2rem] border border-gold-soft bg-ivory p-6 shadow-sm sm:p-10 lg:p-14">
-            <h2 className="mx-auto max-w-2xl text-[clamp(2rem,4vw,3rem)] font-semibold leading-tight">
-              Aaj hi WhatsApp Community join karein
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-              Skin aur baalon ki sehat ke liye, maloomat se pehla qadam uthayein.
-            </p>
-            <div className="mt-8 flex justify-center">
+            <div className="flex justify-center lg:col-span-2">
               <JoinButton />
             </div>
           </div>
         </section>
+
       </main>
 
       <footer className="border-t border-border bg-ivory px-5 py-14">

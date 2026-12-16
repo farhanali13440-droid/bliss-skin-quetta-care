@@ -1,2 +1,2 @@
 # Current tasks
-- No open tasks. The Roman Urdu WhatsApp Community page, exact join links and mobile footer clearance are verified at 360, 390, 768, 1024, 1440 and 1920 pixels. The homepage is unchanged.
+- No open tasks. The three-section community page, six cards, exact join links, header and mobile footer clearance are verified at 360, 390, 768 and 1440 pixels. All other pages remain unchanged; nothing published.
