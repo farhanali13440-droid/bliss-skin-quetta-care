@@ -13,7 +13,7 @@ import { CLINIC_NAME } from "@/lib/clinic";
 const DOCTOR_CHIPS = ["Acne & Acne Scars", "Melasma", "Hair Fall", "Laser Hair Removal", "PRP", "Hydrafacial"];
 
 const COMMUNITY_JOIN_URL =
-  "https://wa.me/923218102351?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20join%20The%20Bliss%20Skin%20Clinic%20and%20Aesthetic%20WhatsApp%20Community.";
+  "https://chat.whatsapp.com/Dvx9iCe7XXEDKNHE5n9M2x";
 
 const communityTopics = [
   {
@@ -167,7 +167,7 @@ function WhatsAppCommunity() {
               >
                 <span>1. Button dabayen</span>
                 <span>2. WhatsApp open hoga</span>
-                <span>3. Message bhej dein</span>
+                <span>3. Join Community dabayen</span>
               </div>
               <p className="mt-4 text-sm font-semibold text-gold">
                 Koi fees nahi. Sirf maloomat ke liye hai.
