@@ -1,5 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/bliss-logo.jpg.asset.json";
 import receptionImg from "@/assets/clinic-reception-welcome-bliss-skin-clinic-quetta.jpg.asset.json";
 import interiorImg from "@/assets/bliss-skin-clinic-interior-quetta.jpg.asset.json";
@@ -9,27 +8,12 @@ import hairFallImg from "@/assets/community-hair-fall-4x3.jpg.asset.json";
 import laserImg from "@/assets/community-laser-hair-removal-4x3.jpg.asset.json";
 import aestheticImg from "@/assets/community-hydrafacial-prp-4x3.jpg.asset.json";
 import mythImg from "@/assets/community-myth-vs-fact-4x3.jpg.asset.json";
-import {
-  ADDRESS,
-  CLINIC_NAME,
-  PHONE_DISPLAY,
-  TEL,
-  TIMINGS,
-  WA,
-} from "@/lib/clinic";
+import { CLINIC_NAME } from "@/lib/clinic";
 
 const DOCTOR_CHIPS = ["Acne & Acne Scars", "Melasma", "Hair Fall", "Laser Hair Removal", "PRP", "Hydrafacial"];
 
 const COMMUNITY_JOIN_URL =
   "https://wa.me/923218102351?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20join%20The%20Bliss%20Skin%20Clinic%20and%20Aesthetic%20WhatsApp%20Community.";
-
-const nav = [
-  ["Services", "/#services"],
-  ["About Dr. Mehnaaz", "/#about"],
-  ["Online Consultation", "/#online"],
-  ["FAQs", "/#faqs"],
-  ["Contact", "/#contact"],
-] as const;
 
 const communityTopics = [
   {
@@ -115,21 +99,6 @@ function WaIcon({ large = false }: { large?: boolean }) {
   );
 }
 
-function PhoneIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      aria-hidden="true"
-    >
-      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
-    </svg>
-  );
-}
-
 function JoinButton() {
   return (
     <a
@@ -145,28 +114,11 @@ function JoinButton() {
 }
 
 function WhatsAppCommunity() {
-  const [open, setOpen] = useState(false);
-
   return (
     <div className="min-h-screen bg-background pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-foreground sm:pb-0">
-      <div className="bg-foreground px-5 py-2 text-xs text-background">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-between">
-          <span>
-            Clinic timings: <strong className="font-semibold">{TIMINGS}</strong>
-          </span>
-          <span className="hidden sm:inline">A-One City, Brewery Road, Quetta</span>
-          <a
-            href={TEL}
-            className="inline-flex min-h-11 items-center font-semibold text-gold-soft"
-          >
-            Call {PHONE_DISPLAY}
-          </a>
-        </div>
-      </div>
-
       <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
-          <a href="/#top" className="flex min-w-0 items-center gap-2">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-3 px-5 py-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <div data-testid="header-brand" className="flex min-w-0 items-center gap-2">
             <img
               src={logo.url}
               alt={`${CLINIC_NAME} logo`}
@@ -179,61 +131,16 @@ function WhatsAppCommunity() {
               <span className="block">The Bliss Skin Clinic</span>
               <span className="block text-gold">and Aesthetic</span>
             </span>
-          </a>
-          <a
-            href={TEL}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-gold px-3 py-2 text-sm font-medium text-gold transition hover:bg-gold-soft/40 lg:col-start-3 lg:row-start-1"
-          >
-            <PhoneIcon />Call
-          </a>
-          <div className="col-span-2 flex min-w-0 items-center gap-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:justify-end">
-            <a
-              href={COMMUNITY_JOIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-whatsapp px-3 py-3 text-center text-sm font-semibold text-whatsapp-foreground shadow-md transition hover:opacity-90 lg:flex-none lg:px-6"
-            >
-              <WaIcon />FREE WhatsApp Community
-            </a>
-            <button
-              type="button"
-              onClick={() => setOpen(!open)}
-              aria-label="Menu"
-              aria-expanded={open}
-              className="grid h-11 w-11 shrink-0 place-items-center lg:hidden"
-            >
-              <span className="space-y-1.5">
-                <span className="block h-px w-5 bg-foreground" />
-                <span className="block h-px w-5 bg-foreground" />
-                <span className="block h-px w-5 bg-foreground" />
-              </span>
-            </button>
           </div>
-          <nav
-            className="col-span-3 hidden items-center justify-center gap-6 text-sm lg:flex"
-            aria-label="Main"
+          <a
+            href={COMMUNITY_JOIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-center text-sm font-semibold text-whatsapp-foreground shadow-md transition hover:opacity-90 sm:px-6"
           >
-            {nav.map(([label, href]) => (
-              <a key={href} href={href} className="inline-flex min-h-11 items-center hover:text-gold">
-                {label}
-              </a>
-            ))}
-          </nav>
+            <WaIcon />FREE WhatsApp Community
+          </a>
         </div>
-        {open && (
-          <nav className="border-t border-border px-5 py-3 lg:hidden" aria-label="Mobile">
-            {nav.map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                onClick={() => setOpen(false)}
-                className="block py-2.5"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-        )}
       </header>
 
       <main>
@@ -350,43 +257,8 @@ function WhatsAppCommunity() {
 
       </main>
 
-      <footer className="border-t border-border bg-ivory px-5 py-14">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 text-center">
-          <img
-            src={logo.url}
-            alt={`${CLINIC_NAME} logo`}
-            loading="lazy"
-            className="h-24 w-24 object-contain mix-blend-multiply"
-          />
-          <p className="font-serif text-2xl font-semibold">{CLINIC_NAME}</p>
-          <p className="max-w-md text-sm text-muted-foreground">{ADDRESS}</p>
-          <p className="text-sm">
-            {TIMINGS} ·{" "}
-            <a href={TEL} className="inline-flex min-h-11 items-center text-gold">
-              {PHONE_DISPLAY}
-            </a>{" "}
-            ·{" "}
-            <a
-              href={WA}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center text-gold"
-            >
-              WhatsApp
-            </a>
-          </p>
-          <Link
-            to="/whatsapp-community"
-            className="inline-flex min-h-11 items-center rounded-full border border-gold px-5 text-sm font-medium text-gold transition hover:bg-gold-soft/40"
-          >
-            WhatsApp Community
-          </Link>
-          <p className="mt-4 max-w-xl text-xs text-muted-foreground">
-            Disclaimer: Results vary from patient to patient. Treatment plans are decided after
-            proper consultation and examination.
-          </p>
-          <p className="text-xs text-muted-foreground">© {CLINIC_NAME}</p>
-        </div>
+      <footer className="border-t border-border bg-ivory px-5 py-8">
+        <p className="text-center text-xs text-muted-foreground">© {CLINIC_NAME}</p>
       </footer>
 
       <div
