@@ -3,6 +3,12 @@ import { useState } from "react";
 import logo from "@/assets/bliss-logo.jpg.asset.json";
 import receptionImg from "@/assets/clinic-reception-welcome-bliss-skin-clinic-quetta.jpg.asset.json";
 import interiorImg from "@/assets/bliss-skin-clinic-interior-quetta.jpg.asset.json";
+import acneImg from "@/assets/community-acne-4x3.jpg.asset.json";
+import melasmaImg from "@/assets/community-melasma-4x3.jpg.asset.json";
+import hairFallImg from "@/assets/community-hair-fall-4x3.jpg.asset.json";
+import laserImg from "@/assets/community-laser-hair-removal-4x3.jpg.asset.json";
+import aestheticImg from "@/assets/community-hydrafacial-prp-4x3.jpg.asset.json";
+import mythImg from "@/assets/community-myth-vs-fact-4x3.jpg.asset.json";
 import {
   ADDRESS,
   CLINIC_NAME,
@@ -26,12 +32,42 @@ const nav = [
 ] as const;
 
 const communityTopics = [
-  { title: "Acne aur acne scars", line: "Acne aur nishanon ke bare mein aam rehnumai." },
-  { title: "Melasma aur pigmentation", line: "Pigmentation aur dhoop se hifazat ki maloomat." },
-  { title: "Hair fall", line: "Baalon ki dekhbhal ke liye aam mashwaray." },
-  { title: "Laser hair removal", line: "Laser ke sessions aur ehtiyat ki maloomat." },
-  { title: "Hydrafacial / PRP / aesthetic maloomat", line: "In treatments ke bare mein bunyadi maloomat." },
-  { title: "Myth vs fact", line: "Skin care ki ghalat fehmiyon aur haqaiq ko samjhein." },
+  {
+    title: "Acne aur acne scars",
+    line: "Acne aur nishanon ke bare mein aam rehnumai.",
+    image: acneImg.url,
+    alt: "Dermatologist examining a male patient's acne in a gold and white clinic",
+  },
+  {
+    title: "Melasma aur pigmentation",
+    line: "Pigmentation aur dhoop se hifazat ki maloomat.",
+    image: melasmaImg.url,
+    alt: "Dermatologist discussing facial pigmentation with a female patient",
+  },
+  {
+    title: "Hair fall",
+    line: "Baalon ki dekhbhal ke liye aam mashwaray.",
+    image: hairFallImg.url,
+    alt: "Dermatologist examining a male patient's hair and scalp",
+  },
+  {
+    title: "Laser hair removal",
+    line: "Laser ke sessions aur ehtiyat ki maloomat.",
+    image: laserImg.url,
+    alt: "Female patient receiving laser hair removal on her arm",
+  },
+  {
+    title: "Hydrafacial / PRP / aesthetic maloomat",
+    line: "In treatments ke bare mein bunyadi maloomat.",
+    image: aestheticImg.url,
+    alt: "Female patient receiving a Hydrafacial in a gold and white clinic",
+  },
+  {
+    title: "Myth vs fact",
+    line: "Skin care ki ghalat fehmiyon aur haqaiq ko samjhein.",
+    image: mythImg.url,
+    alt: "Doctor discussing skin care myths and facts with two patients",
+  },
 ];
 
 export const Route = createFileRoute("/whatsapp-community")({
@@ -251,9 +287,22 @@ function WhatsAppCommunity() {
             <div className="mx-auto mt-5 h-px w-16 bg-gold" />
             <div data-testid="community-topics" className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {communityTopics.map((topic) => (
-                <article key={topic.title} className="rounded-3xl border border-gold-soft bg-ivory p-6">
-                  <h3 className="font-serif text-xl font-semibold leading-tight">{topic.title}</h3>
-                  <p className="mt-3 text-sm text-muted-foreground">{topic.line}</p>
+                <article
+                  key={topic.title}
+                  className="overflow-hidden rounded-3xl border border-gold-soft bg-ivory"
+                >
+                  <img
+                    src={topic.image}
+                    alt={topic.alt}
+                    loading="lazy"
+                    width={840}
+                    height={630}
+                    className="block aspect-[4/3] h-auto w-full bg-ivory object-contain object-center"
+                  />
+                  <div className="p-6">
+                    <h3 className="font-serif text-xl font-semibold leading-tight">{topic.title}</h3>
+                    <p className="mt-3 text-sm text-muted-foreground">{topic.line}</p>
+                  </div>
                 </article>
               ))}
             </div>
