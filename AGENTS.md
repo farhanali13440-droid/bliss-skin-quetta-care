@@ -33,3 +33,4 @@ use the editor.
 - Single landing page in src/routes/index.tsx with section anchors; content data lives in src/lib/clinic.ts. Why: one-page clinic site, all CTAs go to phone/WhatsApp.
 - Keep the WhatsApp Community header and footer page-specific in src/routes/whatsapp-community.tsx; that page renders no links or buttons other than COMMUNITY_JOIN_URL CTAs. Why: it is a distraction-free landing page and must not alter the homepage header/footer.
 - Join clicks are recorded from the browser by a fire-and-forget keepalive request in src/lib/join-click-tracking.ts, and stats are read only through the aggregate database function. Why: the link must open instantly and raw click rows are never readable.
+- All Meta Pixel code lives in src/lib/metaPixel.ts behind META_PIXEL_ID validation; pages call its fire-and-forget helpers and never touch fbq directly. Why: one switch keeps tracking inert and the allowed events in one place.

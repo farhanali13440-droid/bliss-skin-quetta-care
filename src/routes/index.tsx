@@ -33,6 +33,7 @@ import {
   ADDRESS, CLINIC_NAME, LANGUAGES, PHONE_DISPLAY, TEL, TIMINGS, WA, waText,
   MAPS_URL, concernChips, concernMessage, conditions, faqs, myths, reasons, services, steps,
 } from "@/lib/clinic";
+import { trackMetaContactClick } from "@/lib/metaPixel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -104,7 +105,7 @@ function Index() {
   const [open, setOpen] = useState(false);
   const [chip, setChip] = useState<string | null>(null);
   return (
-    <div className="min-h-screen bg-background pb-[calc(4rem+env(safe-area-inset-bottom))] text-foreground md:pb-0">
+    <div onClickCapture={trackMetaContactClick} className="min-h-screen bg-background pb-[calc(4rem+env(safe-area-inset-bottom))] text-foreground md:pb-0">
       {/* 1. Top bar */}
       <div className="bg-foreground px-5 py-2 text-xs text-background">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:justify-between">

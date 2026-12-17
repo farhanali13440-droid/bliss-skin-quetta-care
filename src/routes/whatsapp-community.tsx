@@ -10,6 +10,7 @@ import aestheticImg from "@/assets/community-hydrafacial-prp-4x3.jpg.asset.json"
 import mythImg from "@/assets/community-myth-vs-fact-4x3.jpg.asset.json";
 import { CLINIC_NAME } from "@/lib/clinic";
 import { trackJoinClick, type JoinButtonName } from "@/lib/join-click-tracking";
+import { trackMetaJoinClick } from "@/lib/metaPixel";
 
 const DOCTOR_CHIPS = ["Acne & Acne Scars", "Melasma", "Hair Fall", "Laser Hair Removal", "PRP", "Hydrafacial"];
 
@@ -106,7 +107,10 @@ function JoinButton({ buttonName }: { buttonName: JoinButtonName }) {
       href={COMMUNITY_JOIN_URL}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackJoinClick(buttonName)}
+      onClick={() => {
+        trackJoinClick(buttonName);
+        trackMetaJoinClick(buttonName);
+      }}
       className="inline-flex min-h-12 w-full max-w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-center text-sm font-semibold text-whatsapp-foreground shadow-md transition hover:opacity-90 sm:w-auto sm:px-8 sm:text-base"
     >
       <WaIcon large />
@@ -138,7 +142,10 @@ function WhatsAppCommunity() {
             href={COMMUNITY_JOIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackJoinClick("header")}
+            onClick={() => {
+              trackJoinClick("header");
+              trackMetaJoinClick("header");
+            }}
             className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-center text-sm font-semibold text-whatsapp-foreground shadow-md transition hover:opacity-90 sm:px-6"
           >
             <WaIcon />FREE WhatsApp Community
