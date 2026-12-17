@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JoinClickStatsRouteImport } from './routes/join-click-stats'
 import { Route as WhatsappCommunityRouteImport } from './routes/whatsapp-community'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinClickStatsRoute = JoinClickStatsRouteImport.update({
+  id: '/join-click-stats',
+  path: '/join-click-stats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WhatsappCommunityRoute = WhatsappCommunityRouteImport.update({
@@ -25,27 +31,31 @@ const WhatsappCommunityRoute = WhatsappCommunityRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/join-click-stats': typeof JoinClickStatsRoute
   '/whatsapp-community': typeof WhatsappCommunityRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/join-click-stats': typeof JoinClickStatsRoute
   '/whatsapp-community': typeof WhatsappCommunityRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/join-click-stats': typeof JoinClickStatsRoute
   '/whatsapp-community': typeof WhatsappCommunityRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/whatsapp-community'
+  fullPaths: '/' | '/join-click-stats' | '/whatsapp-community'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/whatsapp-community'
-  id: '__root__' | '/' | '/whatsapp-community'
+  to: '/' | '/join-click-stats' | '/whatsapp-community'
+  id: '__root__' | '/' | '/join-click-stats' | '/whatsapp-community'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  JoinClickStatsRoute: typeof JoinClickStatsRoute
   WhatsappCommunityRoute: typeof WhatsappCommunityRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join-click-stats': {
+      id: '/join-click-stats'
+      path: '/join-click-stats'
+      fullPath: '/join-click-stats'
+      preLoaderRoute: typeof JoinClickStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/whatsapp-community': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  JoinClickStatsRoute: JoinClickStatsRoute,
   WhatsappCommunityRoute: WhatsappCommunityRoute,
 }
 export const routeTree = rootRouteImport

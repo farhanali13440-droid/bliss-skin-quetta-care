@@ -9,6 +9,7 @@ import laserImg from "@/assets/community-laser-hair-removal-4x3.jpg.asset.json";
 import aestheticImg from "@/assets/community-hydrafacial-prp-4x3.jpg.asset.json";
 import mythImg from "@/assets/community-myth-vs-fact-4x3.jpg.asset.json";
 import { CLINIC_NAME } from "@/lib/clinic";
+import { trackJoinClick, type JoinButtonName } from "@/lib/join-click-tracking";
 
 const DOCTOR_CHIPS = ["Acne & Acne Scars", "Melasma", "Hair Fall", "Laser Hair Removal", "PRP", "Hydrafacial"];
 
@@ -99,12 +100,13 @@ function WaIcon({ large = false }: { large?: boolean }) {
   );
 }
 
-function JoinButton() {
+function JoinButton({ buttonName }: { buttonName: JoinButtonName }) {
   return (
     <a
       href={COMMUNITY_JOIN_URL}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackJoinClick(buttonName)}
       className="inline-flex min-h-12 w-full max-w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-center text-sm font-semibold text-whatsapp-foreground shadow-md transition hover:opacity-90 sm:w-auto sm:px-8 sm:text-base"
     >
       <WaIcon large />
@@ -136,6 +138,7 @@ function WhatsAppCommunity() {
             href={COMMUNITY_JOIN_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackJoinClick("header")}
             className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-center text-sm font-semibold text-whatsapp-foreground shadow-md transition hover:opacity-90 sm:px-6"
           >
             <WaIcon />FREE WhatsApp Community
@@ -159,7 +162,7 @@ function WhatsAppCommunity() {
                 WhatsApp Community
               </h1>
               <div className="mt-8 flex justify-center lg:justify-start">
-                <JoinButton />
+                <JoinButton buttonName="hero" />
               </div>
               <div
                 data-testid="hero-quick-steps"
@@ -214,7 +217,7 @@ function WhatsAppCommunity() {
               ))}
             </div>
             <div className="mt-8 flex justify-center">
-              <JoinButton />
+              <JoinButton buttonName="cards_section_end" />
             </div>
           </div>
         </section>
@@ -250,7 +253,7 @@ function WhatsAppCommunity() {
               <p className="mt-5 text-sm font-medium">Brewery Road, Quetta</p>
             </div>
             <div className="flex justify-center lg:col-span-2">
-              <JoinButton />
+              <JoinButton buttonName="doctor_section_end" />
             </div>
           </div>
         </section>
@@ -265,7 +268,7 @@ function WhatsAppCommunity() {
         data-testid="community-mobile-join"
         className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-lg sm:hidden"
       >
-        <JoinButton />
+        <JoinButton buttonName="sticky_mobile" />
       </div>
     </div>
   );
